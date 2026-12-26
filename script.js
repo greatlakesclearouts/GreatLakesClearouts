@@ -15,12 +15,24 @@ if (menuToggle && nav) {
   });
 }
 
-// Simple form handler (demo only)
+// Form handler - opens email with the quote request details
 function handleSubmit(event) {
   event.preventDefault();
+  
   const form = event.target;
   const name = form.name.value.trim();
-  alert(`Thanks ${name}! Your quote request has been received.\n\n(This is a demo form. Connect it to Formspree, Netlify Forms, or your email to receive real submissions.)`);
-  form.reset();
-  return false;
+  const phone = form.phone.value.trim();
+  const email = form.email.value.trim();
+  const details = form.details.value.trim();
+
+  const subject = encodeURIComponent("Quote Request - Great Lakes Clearout");
+  const body = encodeURIComponent(
+    `Name: ${name}\n` +
+    `Phone: ${phone}\n` +
+    `Email: ${email || "Not provided"}\n\n` +
+    `Details:\n${details}`
+  );
+
+  // Opens the user's email app with your address pre-filled
+  window.location.href = `mailto:GreatLakesClearouts@gmail.com?subject=${subject}&body=${body}`;
 }
